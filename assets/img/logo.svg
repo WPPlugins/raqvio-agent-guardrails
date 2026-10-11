@@ -1,0 +1,10 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raqvio Agent Guardrails">
+  <!-- Guardian shield -->
+  <path d="M20 3 L33 7.5 V19 C33 27.5 27.5 34 20 37 C12.5 34 7 27.5 7 19 V7.5 Z"
+        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Storefront awning with scalloped edge -->
+  <path d="M12 13 H28 V16 a2.667 2.667 0 0 1 -5.333 0 a2.667 2.667 0 0 1 -5.333 0 a2.667 2.667 0 0 1 -5.333 0 Z"
+        fill="var(--accent, #2f6bff)"/>
+  <!-- Doorway -->
+  <path d="M17 30 V22 a3 3 0 0 1 6 0 V30 Z" fill="currentColor"/>
+</svg>

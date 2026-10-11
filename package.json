@@ -1,0 +1,37 @@
+{
+	"name": "raqvio-agent-guardrails",
+	"version": "1.0.1",
+	"private": true,
+	"description": "AI Agent Guardrails for WooCommerce",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js assets/src",
+		"lint:css": "wp-scripts lint-style \"assets/src/**/*.scss\"",
+		"format": "wp-scripts format assets/src",
+		"test:e2e": "playwright test --config tests/e2e/playwright.config.js",
+		"env": "wp-env",
+		"test:agent": "bash tests/agent-client/run.sh",
+		"test:agent:mcp": "bash tests/agent-client/mcp-woo.sh",
+		"bundle": "bash bin/release.sh",
+		"bundle:free-check": "bash bin/strip-free.sh"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.48.0",
+		"@wordpress/e2e-test-utils-playwright": "^1.10.0",
+		"@wordpress/env": "^10.10.0",
+		"@wordpress/scripts": "^30.5.0",
+		"typescript": "^5.9.3"
+	},
+	"dependencies": {
+		"@wordpress/api-fetch": "*",
+		"@wordpress/components": "*",
+		"@wordpress/data": "*",
+		"@wordpress/dom-ready": "*",
+		"@wordpress/element": "*",
+		"@wordpress/hooks": "*",
+		"@wordpress/i18n": "*",
+		"@wordpress/url": "*"
+	}
+}

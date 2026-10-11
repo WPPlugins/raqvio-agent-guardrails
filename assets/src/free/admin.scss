@@ -1,0 +1,421 @@
+// Raqvio Agent Guardrails admin. Logical properties only, so the generated
+// RTL stylesheet stays correct.
+.raqvio-ag-wrap {
+	max-width: 1280px;
+
+	h2 {
+		margin: 0;
+		font-size: 14px;
+	}
+}
+
+// Beats WordPress's `.wrap h1.wp-heading-inline { display: inline-block }`.
+.wrap .raqvio-ag-header h1.raqvio-ag-header__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.raqvio-ag-logo {
+	width: 30px;
+	height: 30px;
+	flex: 0 0 auto;
+}
+
+.raqvio-ag-header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	margin-block: 8px 12px;
+
+	&__actions {
+		display: flex;
+		gap: 8px;
+	}
+}
+
+.raqvio-ag-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	border-block-end: 1px solid #c3c4c7;
+	margin-block-end: 16px;
+
+	a {
+		padding: 8px 12px;
+		text-decoration: none;
+		color: #1d2327;
+		border-block-end: 3px solid transparent;
+
+		&.is-active {
+			border-block-end-color: var(--wp-admin-theme-color, #2271b1);
+			font-weight: 600;
+		}
+
+		&:focus {
+			box-shadow: 0 0 0 2px var(--wp-admin-theme-color, #2271b1);
+		}
+	}
+}
+
+.raqvio-ag-intro {
+	max-width: 780px;
+	color: #50575e;
+}
+
+.raqvio-ag-loading {
+	padding: 24px;
+	text-align: center;
+}
+
+.raqvio-ag-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	margin-block-end: 16px;
+}
+
+.raqvio-ag-section {
+	margin-block-end: 16px;
+
+	.components-card__header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		justify-content: space-between;
+	}
+}
+
+.raqvio-ag-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 0 0 8px;
+
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+	}
+}
+
+.raqvio-ag-stat {
+	font-size: 24px;
+	font-weight: 600;
+
+	&--good {
+		color: #007017;
+	}
+
+	&--warn {
+		color: #996800;
+	}
+
+	&--bad {
+		color: #b32d2e;
+	}
+}
+
+.raqvio-ag-stat-line {
+	font-size: 15px;
+}
+
+.raqvio-ag-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.6;
+	background: #f0f0f1;
+	color: #1d2327;
+	white-space: nowrap;
+
+	&--good {
+		background: #edfaef;
+		color: #005c12;
+	}
+
+	&--info {
+		background: #f0f6fc;
+		color: #0a4b78;
+	}
+
+	&--warn {
+		background: #fcf9e8;
+		color: #6e4b00;
+	}
+
+	&--bad {
+		background: #fcf0f1;
+		color: #8a2424;
+	}
+}
+
+.raqvio-ag-danger-text {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.raqvio-ag-kill {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px;
+	margin-block-end: 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-inline-start: 4px solid #00a32a;
+
+	&.is-on {
+		border-inline-start-color: #d63638;
+		background: #fcf0f1;
+	}
+
+	&__actions {
+		display: flex;
+		gap: 8px;
+	}
+}
+
+.raqvio-ag-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	margin-block-end: 12px;
+
+	.components-search-control {
+		min-width: 260px;
+	}
+}
+
+.raqvio-ag-table-wrap {
+	overflow-x: auto;
+
+	table {
+		min-width: 640px;
+	}
+
+	td {
+		vertical-align: top;
+	}
+}
+
+.raqvio-ag-abilities .description {
+	margin: 4px 0 0;
+}
+
+.raqvio-ag-split {
+	display: grid;
+	grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+
+	// wp-admin's menu takes ~160px: stack earlier than the viewport suggests.
+	@media (max-width: 1200px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&__detail {
+		min-width: 0;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+}
+
+.raqvio-ag-agent {
+
+	&.is-selected {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	}
+
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+}
+
+.raqvio-ag-modal {
+	width: min(560px, 92vw);
+
+	&--wide {
+		width: min(820px, 94vw);
+	}
+
+	.components-base-control {
+		margin-block-end: 16px;
+	}
+
+	&__actions {
+		display: flex;
+		gap: 8px;
+		justify-content: flex-end;
+		margin-block-start: 16px;
+	}
+}
+
+.raqvio-ag-dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+	}
+}
+
+.raqvio-ag-modal details {
+	margin-block: 12px;
+}
+
+.raqvio-ag-pre {
+	max-height: 320px;
+	overflow: auto;
+	padding: 12px;
+	background: #f6f7f7;
+	direction: ltr;
+	text-align: start;
+}
+
+.raqvio-ag-pagination {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: flex-end;
+	margin-block: 12px;
+}
+
+.raqvio-ag-score {
+	margin: 0;
+	font-size: 40px;
+	font-weight: 700;
+
+	span {
+		font-size: 16px;
+		color: #50575e;
+	}
+
+	&--good {
+		color: #007017;
+	}
+
+	&--warn {
+		color: #996800;
+	}
+
+	&--bad {
+		color: #b32d2e;
+	}
+}
+
+.raqvio-ag-issues,
+.raqvio-ag-issue-list {
+	margin: 0;
+
+	li {
+		margin-block-end: 4px;
+	}
+}
+
+.raqvio-ag-count {
+	display: inline-block;
+	min-width: 22px;
+	padding: 0 6px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	text-align: center;
+}
+
+.raqvio-ag-checklist {
+	margin: 0;
+
+	li {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+		padding-block: 10px;
+		border-block-end: 1px solid #f0f0f1;
+
+		p {
+			margin: 4px 0 0;
+		}
+	}
+}
+
+.raqvio-ag-risk-defaults {
+	display: grid;
+	// Four risk levels: one row when there is room, otherwise 2 × 2, never 3 + 1.
+	grid-template-columns: repeat(4, max-content);
+	gap: 12px 32px;
+
+	@media (max-width: 1180px) {
+		grid-template-columns: repeat(2, max-content);
+	}
+
+	@media (max-width: 600px) {
+		grid-template-columns: 1fr;
+	}
+	margin-block-end: 16px;
+
+	&__row {
+		display: grid;
+		grid-template-columns: 96px minmax(110px, auto);
+		gap: 10px;
+		align-items: center;
+
+		.raqvio-ag-badge {
+			justify-self: start;
+		}
+	}
+}
+
+.raqvio-ag-upsell {
+	margin-block: 12px;
+}
+
+.raqvio-ag-abilities {
+
+	td:nth-child(5) {
+		min-width: 150px;
+	}
+
+	td:nth-child(6) {
+		min-width: 130px;
+	}
+}
+
+.raqvio-ag-section .components-base-control {
+	margin-block-end: 16px;
+}
+
+// Controls laid out side by side: the row provides the spacing, not each
+// control. Otherwise the stacked-form margin above adds invisible height
+// under inline controls and knocks them out of line with their neighbours.
+// `:is()` with the id outranks the `.raqvio-ag-section` /
+// `.raqvio-ag-modal` control rules (modals render outside #raqvio-ag-root).
+:is(#raqvio-ag-root, .raqvio-ag-modal)
+:is(.raqvio-ag-row, .raqvio-ag-toolbar, .raqvio-ag-risk-defaults__row)
+.components-base-control {
+	margin-block-end: 0;
+}
