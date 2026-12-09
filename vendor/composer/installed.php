@@ -3,7 +3,7 @@
         'name' => 'raqvio/agent-guardrails',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '2a3d59b3124f1d889543b16559b83e32acc94f0d',
+        'reference' => 'b6e72e923bd6223075727367183afb14f922df62',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'raqvio/agent-guardrails' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '2a3d59b3124f1d889543b16559b83e32acc94f0d',
+            'reference' => 'b6e72e923bd6223075727367183afb14f922df62',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

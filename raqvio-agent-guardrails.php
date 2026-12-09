@@ -4,7 +4,7 @@
  * Plugin Name:       Raqvio Agent Guardrails for WooCommerce
  * Plugin URI:        https://guardrails.raqvio.com
  * Description:       Control what AI agents can do on your store: per-agent permissions, kill switch, audit log, credential hardening and catalog readiness.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Raqvio
@@ -14,7 +14,7 @@
  * Text Domain:       raqvio-agent-guardrails
  * Domain Path:       /languages
  * WC requires at least: 10.0
- * WC tested up to:   11.2
+ * WC tested up to:   11.3
  *
  *
  * @package RaqvioAgentGuardrails
@@ -24,7 +24,7 @@ if ( defined( 'RAQVIO_AG_VERSION' ) ) {
     // Another copy (free vs premium) is already loaded.
     return;
 }
-define( 'RAQVIO_AG_VERSION', '1.0.1' );
+define( 'RAQVIO_AG_VERSION', '1.0.2' );
 define( 'RAQVIO_AG_FILE', __FILE__ );
 define( 'RAQVIO_AG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RAQVIO_AG_URL', plugin_dir_url( __FILE__ ) );

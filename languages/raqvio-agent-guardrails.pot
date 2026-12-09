@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Raqvio Agent Guardrails for WooCommerce 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/raqvio-agent-guardrails\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-11T02:58:35+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"POT-Creation-Date: 2026-12-09T03:35:11+00:00\n"
+"Project-Id-Version: Raqvio Agent Guardrails for WooCommerce 1.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/raqvio-agent-guardrails\n"
 "X-Domain: raqvio-agent-guardrails\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: raqvio-agent-guardrails.php
+#: raqvio-agent-guardrails.php:3
 msgid "Raqvio Agent Guardrails for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: raqvio-agent-guardrails.php
+#: raqvio-agent-guardrails.php:4
 msgid "https://guardrails.raqvio.com"
 msgstr ""
 
 #. Description of the plugin
-#: raqvio-agent-guardrails.php
+#: raqvio-agent-guardrails.php:5
 msgid "Control what AI agents can do on your store: per-agent permissions, kill switch, audit log, credential hardening and catalog readiness."
 msgstr ""
 
 #. Author of the plugin
-#: raqvio-agent-guardrails.php
+#: raqvio-agent-guardrails.php:9
 msgid "Raqvio"
 msgstr ""
 
 #. Author URI of the plugin
-#: raqvio-agent-guardrails.php
+#: raqvio-agent-guardrails.php:10
 msgid "https://raqvio.com"
 msgstr ""
 
@@ -43,7 +43,6 @@ msgstr ""
 msgid "Raqvio Agent Guardrails requires PHP 8.1 or newer."
 msgstr ""
 
-#. translators: %d: pending approvals
 #: src/Abilities/Registrar.php:31
 #: src/Admin/AdminBar.php:57
 #: src/Admin/Menu.php:102
@@ -90,7 +89,7 @@ msgstr ""
 msgid "Approval not found."
 msgstr ""
 
-#: src/Abilities/WooCommerce/McpAbilities.php:151
+#: src/Abilities/WooCommerce/McpAbilities.php:154
 msgid "The WooCommerce API key this agent uses does not allow this operation, so it was not sent for approval."
 msgstr ""
 
@@ -116,6 +115,7 @@ msgstr ""
 
 #. translators: %s: remaining refundable amount
 #: src/Abilities/WooCommerce/OrderCreateRefund.php:128
+#, php-format
 msgid "The refund amount exceeds the remaining refundable amount (%s)."
 msgstr ""
 
@@ -129,11 +129,13 @@ msgstr ""
 
 #. translators: %d: order item id
 #: src/Abilities/WooCommerce/OrderCreateRefund.php:185
+#, php-format
 msgid "Order item %d does not belong to this order."
 msgstr ""
 
 #. translators: 1: order item id, 2: refundable quantity
 #: src/Abilities/WooCommerce/OrderCreateRefund.php:196
+#, php-format
 msgid "Only %2$d unit(s) of order item %1$d can still be refunded."
 msgstr ""
 
@@ -186,6 +188,7 @@ msgstr ""
 
 #. translators: %d: pending approvals
 #: src/Admin/AdminBar.php:57
+#, php-format
 msgid "%d approval pending"
 msgid_plural "%d approvals pending"
 msgstr[0] ""
@@ -201,6 +204,7 @@ msgstr ""
 
 #. translators: %d: count
 #: src/Admin/AdminBar.php:77
+#, php-format
 msgid "Review %d pending approval"
 msgid_plural "Review %d pending approvals"
 msgstr[0] ""
@@ -298,6 +302,7 @@ msgstr ""
 
 #. translators: 1: app password name, 2: user login
 #: src/Agents/AgentRepository.php:415
+#, php-format
 msgid "App password “%1$s” of %2$s"
 msgstr ""
 
@@ -307,6 +312,7 @@ msgstr ""
 
 #. translators: %s: user login
 #: src/Agents/AgentRepository.php:421
+#, php-format
 msgid "User %s"
 msgstr ""
 
@@ -378,6 +384,7 @@ msgstr ""
 
 #. translators: %s: provider name, e.g. Anthropic
 #: src/Hardening/Checker.php:142
+#, php-format
 msgid "%s API key storage"
 msgstr ""
 
@@ -385,8 +392,8 @@ msgstr ""
 msgid "The key is stored in the database, where database backups, exports and SQL access can expose it."
 msgstr ""
 
-#. translators: %s: constant name
 #: src/Hardening/Checker.php:154
+#, php-format
 msgid "Define %s in wp-config.php or as an environment variable, then remove the key from Settings → Connectors."
 msgstr ""
 
@@ -411,86 +418,93 @@ msgid "MCP Adapter"
 msgstr ""
 
 #: src/Hardening/Checker.php:213
+msgid "No MCP server is active. Since WooCommerce 11.3, MCP clients reach WooCommerce through the MCP Adapter plugin. Agents can still use the REST Abilities endpoint with application passwords."
+msgstr ""
+
+#: src/Hardening/Checker.php:214
 msgid "No MCP server is active. Agents can still use the REST Abilities endpoint with application passwords."
 msgstr ""
 
-#: src/Hardening/Checker.php:216
+#: src/Hardening/Checker.php:218
 msgid "WooCommerce MCP is enabled (/wp-json/woocommerce/mcp). It authenticates with WooCommerce REST API keys; bind those keys’ users as agents."
 msgstr ""
 
-#: src/Hardening/Checker.php:217
+#: src/Hardening/Checker.php:219
 msgid "The MCP Adapter is active. MCP calls are labelled and governed."
 msgstr ""
 
-#: src/Hardening/Checker.php:227
+#: src/Hardening/Checker.php:229
 msgid "Publicly exposed abilities"
 msgstr ""
 
-#: src/Hardening/Checker.php:232
+#: src/Hardening/Checker.php:234
 msgid "No abilities are exposed publicly or to MCP."
 msgstr ""
 
 #. translators: 1: total count, 2: risky count, 3: ability names
-#: src/Hardening/Checker.php:241
+#: src/Hardening/Checker.php:243
+#, php-format
 msgid "%1$d abilities are exposed, %2$d of which can change data: %3$s."
 msgstr ""
 
-#: src/Hardening/Checker.php:246
+#: src/Hardening/Checker.php:248
 msgid "Make sure every agent has an explicit allow/deny for these abilities on the Agents screen."
 msgstr ""
 
 #. translators: %d: count
-#: src/Hardening/Checker.php:250
+#: src/Hardening/Checker.php:252
+#, php-format
 msgid "%d read-only abilities are exposed."
 msgstr ""
 
-#: src/Hardening/Checker.php:259
+#: src/Hardening/Checker.php:261
 msgid "Administrator application passwords"
 msgstr ""
 
-#: src/Hardening/Checker.php:261
+#: src/Hardening/Checker.php:263
 msgid "Application passwords are not available."
 msgstr ""
 
-#: src/Hardening/Checker.php:277
+#: src/Hardening/Checker.php:279
 msgid "No administrator has an application password."
 msgstr ""
 
 #. translators: %s: user logins
-#: src/Hardening/Checker.php:284
+#: src/Hardening/Checker.php:286
+#, php-format
 msgid "These administrators have application passwords: %s. An agent using one has full admin power."
 msgstr ""
 
-#: src/Hardening/Checker.php:285
+#: src/Hardening/Checker.php:287
 msgid "Create a dedicated user with the “AI Agent (Raqvio Agent Guardrails)” role for each agent, give it only the capabilities it needs, and revoke admin application passwords used by agents."
 msgstr ""
 
-#: src/Hardening/Checker.php:295
+#: src/Hardening/Checker.php:297
 msgid "Dedicated agent users"
 msgstr ""
 
-#: src/Hardening/Checker.php:306
+#: src/Hardening/Checker.php:308
 msgid "At least one user has the AI Agent role."
 msgstr ""
 
-#: src/Hardening/Checker.php:308
+#: src/Hardening/Checker.php:310
 msgid "No users have the AI Agent role yet."
 msgstr ""
 
-#: src/Hardening/Checker.php:308
+#: src/Hardening/Checker.php:310
 msgid "Users → Add New, role “AI Agent (Raqvio Agent Guardrails)”, then create an application password for it."
 msgstr ""
 
-#: src/Hardening/Checker.php:317
+#: src/Hardening/Checker.php:319
 #: build/free/index.js:7
 msgid "Emergency kill switch"
 msgstr ""
 
-#: src/Hardening/Checker.php:319
+#: src/Hardening/Checker.php:321
 msgid "The kill switch is ON: every governed agent action is blocked."
 msgstr ""
 
-#: src/Hardening/Checker.php:321
+#: src/Hardening/Checker.php:323
 msgid "Off. Use the admin bar toggle to block all agents instantly."
 msgstr ""
 
@@ -501,6 +515,7 @@ msgstr ""
 
 #. translators: %s: allow / deny / require_approval
 #: src/Policy/Engine.php:58
+#, php-format
 msgid "Agent permission for this ability: %s."
 msgstr ""
 
@@ -510,6 +525,7 @@ msgstr ""
 
 #. translators: %s: risk level
 #: src/Policy/Engine.php:86
+#, php-format
 msgid "Default policy for %s abilities."
 msgstr ""
 
@@ -543,6 +559,7 @@ msgstr ""
 
 #. translators: %s: reason
 #: src/Policy/Governor.php:372
+#, php-format
 msgid "Blocked by Raqvio Agent Guardrails: %s"
 msgstr ""
 
@@ -552,6 +569,7 @@ msgstr ""
 
 #. translators: %d: approval id
 #: src/Policy/Governor.php:424
+#, php-format
 msgid "This action needs human approval. It has been queued as approval_id %d; poll raqvio-ag/get-approval-status with that approval_id."
 msgstr ""
 
@@ -721,11 +739,13 @@ msgstr ""
 
 #. translators: 1: order id, 2: from status, 3: to status
 #: src/Pro/Extractors/OrderStatusExtractor.php:62
+#, php-format
 msgid "Order #%1$d: %2$s → %3$s"
 msgstr ""
 
 #. translators: %s: amount
 #: src/Pro/Extractors/OrderStatusExtractor.php:66
+#, php-format
 msgid "Amount affected: %s"
 msgstr ""
 
@@ -735,21 +755,25 @@ msgstr ""
 
 #. translators: %s: field name
 #: src/Pro/Extractors/ProductPriceExtractor.php:146
+#, php-format
 msgid "%s: new text"
 msgstr ""
 
 #. translators: %s: percent
 #: src/Pro/Extractors/ProductPriceExtractor.php:152
+#, php-format
 msgid "Price change: %s%%"
 msgstr ""
 
 #. translators: %d: order id
 #: src/Pro/Extractors/RefundAmountExtractor.php:62
+#, php-format
 msgid "Order #%d"
 msgstr ""
 
 #. translators: %s: amount
 #: src/Pro/Extractors/RefundAmountExtractor.php:64
+#, php-format
 msgid "Refund amount: %s"
 msgstr ""
 
@@ -800,11 +824,13 @@ msgstr ""
 
 #. translators: 1: site, 2: agent
 #: src/Pro/Notifications/Alerts.php:124
+#, php-format
 msgid "[%1$s] Alert: %2$s is being blocked repeatedly"
 msgstr ""
 
 #. translators: 1: agent, 2: count, 3: minutes
 #: src/Pro/Notifications/Alerts.php:126
+#, php-format
 msgid "%1$s was denied %2$d times in the last %3$d minutes."
 msgstr ""
 
@@ -814,11 +840,13 @@ msgstr ""
 
 #. translators: 1: site, 2: agent
 #: src/Pro/Notifications/Alerts.php:130
+#, php-format
 msgid "[%1$s] Alert: unusual activity from %2$s"
 msgstr ""
 
 #. translators: 1: agent, 2: count, 3: minutes
 #: src/Pro/Notifications/Alerts.php:132
+#, php-format
 msgid "%1$s made %2$d calls in the last %3$d minutes."
 msgstr ""
 
@@ -836,16 +864,19 @@ msgstr ""
 
 #. translators: 1: agent, 2: ability
 #: src/Pro/Notifications/Notifier.php:39
+#, php-format
 msgid "%1$s wants to run %2$s."
 msgstr ""
 
 #. translators: %s: risk
 #: src/Pro/Notifications/Notifier.php:41
+#, php-format
 msgid "Risk: %s"
 msgstr ""
 
 #. translators: 1: site, 2: ability
 #: src/Pro/Notifications/Notifier.php:53
+#, php-format
 msgid "[%1$s] Approval needed: %2$s"
 msgstr ""
 
@@ -978,6 +1009,7 @@ msgstr ""
 
 #. translators: %s: rule name
 #: src/Pro/Rules/RulesEngine.php:92
+#, php-format
 msgid "Matched policy rule “%s”."
 msgstr ""
 
@@ -1067,26 +1099,31 @@ msgstr ""
 
 #. translators: %s: amount
 #: src/Pro/Rules/Templates.php:114
+#, php-format
 msgid "Approve refunds over %s"
 msgstr ""
 
 #. translators: %s: amount
 #: src/Pro/Rules/Templates.php:128
+#, php-format
 msgid "Approve “refunded” status over %s"
 msgstr ""
 
 #. translators: %s: percent
 #: src/Pro/Rules/Templates.php:151
+#, php-format
 msgid "Approve price changes over %s%%"
 msgstr ""
 
 #. translators: %s: amount
 #: src/Pro/Rules/Templates.php:169
+#, php-format
 msgid "Spending budget: %s per 24 hours"
 msgstr ""
 
 #. translators: %d: count
 #: src/Pro/Rules/Templates.php:210
+#, php-format
 msgid "Max %d writes per hour"
 msgstr ""
 
@@ -1124,6 +1161,7 @@ msgstr ""
 
 #. translators: %s: attribute names
 #: src/Readiness/Checks/AttributesCheck.php:55
+#, php-format
 msgid "Missing key attributes: %s."
 msgstr ""
 
@@ -1137,6 +1175,7 @@ msgstr ""
 
 #. translators: %d: characters
 #: src/Readiness/Checks/DescriptionCheck.php:42
+#, php-format
 msgid "Description is short (%d characters)."
 msgstr ""
 
@@ -1151,6 +1190,7 @@ msgstr ""
 #. translators: %s: comma-separated list of missing fields
 #: src/Readiness/Checks/IdentifiersCheck.php:56
 #: src/Readiness/Checks/PriceStockCheck.php:50
+#, php-format
 msgid "Missing %s."
 msgstr ""
 
@@ -1160,6 +1200,7 @@ msgstr ""
 
 #. translators: %d: number of images
 #: src/Readiness/Checks/ImagesCheck.php:46
+#, php-format
 msgid "%d image has no alt text."
 msgid_plural "%d images have no alt text."
 msgstr[0] ""
@@ -1195,6 +1236,7 @@ msgstr ""
 
 #. translators: %d: number of variations
 #: src/Readiness/Checks/VariationsCheck.php:56
+#, php-format
 msgid "%d variation has no distinct attribute values."
 msgid_plural "%d variations have no distinct attribute values."
 msgstr[0] ""
@@ -1348,6 +1390,7 @@ msgstr ""
 #. translators: 1: current page, 2: total pages
 #: build/free/index.js:2
 #: build/pro/index.js:2
+#, js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
@@ -1390,6 +1433,7 @@ msgstr ""
 
 #. translators: %d: user id
 #: build/free/index.js:2
+#, js-format
 msgid "User #%d"
 msgstr ""
 
@@ -1498,6 +1542,7 @@ msgstr ""
 
 #. translators: %s: default mode
 #: build/free/index.js:2
+#, js-format
 msgid "“Default” follows the agent setting: %s"
 msgstr ""
 
@@ -1518,6 +1563,7 @@ msgstr ""
 
 #. translators: %s: ability
 #: build/free/index.js:2
+#, js-format
 msgid "Permission for %s"
 msgstr ""
 
@@ -1531,6 +1577,7 @@ msgstr ""
 
 #. translators: %d: entry id
 #: build/free/index.js:2
+#, js-format
 msgid "Audit entry #%d"
 msgstr ""
 
@@ -1600,6 +1647,7 @@ msgstr ""
 
 #. translators: %s: date
 #: build/free/index.js:3
+#, js-format
 msgid "Turns off automatically at %s."
 msgstr ""
 
@@ -1617,6 +1665,7 @@ msgstr ""
 
 #. translators: 1: agent, 2: ability
 #: build/free/index.js:4
+#, js-format
 msgid "%1$s tried %2$s and was denied. With Pro you can send risky actions like this for human approval instead of a flat deny."
 msgstr ""
 
@@ -1639,6 +1688,7 @@ msgstr ""
 
 #. translators: %d: count
 #: build/free/index.js:5
+#, js-format
 msgid "%d approvals waiting for you"
 msgstr ""
 
@@ -1652,6 +1702,7 @@ msgstr ""
 
 #. translators: %d: count
 #: build/free/index.js:5
+#, js-format
 msgid "%d agent"
 msgid_plural "%d agents"
 msgstr[0] ""
@@ -1692,6 +1743,7 @@ msgstr ""
 
 #. translators: 1: score, 2: product count
 #: build/free/index.js:6
+#, js-format
 msgid "Score %1$d / 100 across %2$d products"
 msgstr ""
 
@@ -1802,6 +1854,7 @@ msgstr ""
 
 #. translators: %s: agent name
 #: build/free/index.js:6
+#, js-format
 msgid "Delete agent “%s”? Its calls will then be treated as an unknown agent."
 msgstr ""
 
@@ -1812,6 +1865,7 @@ msgstr ""
 
 #. translators: %s: agent
 #: build/free/index.js:6
+#, js-format
 msgid "Permissions: %s"
 msgstr ""
 
@@ -1825,6 +1879,7 @@ msgstr ""
 
 #. translators: 1: agent, 2: ability
 #: build/free/index.js:7
+#, js-format
 msgid "%1$s tried %2$s and was denied. With Pro you can send risky actions like this for human approval instead, and roll back agent changes in one click."
 msgstr ""
 
@@ -1867,11 +1922,13 @@ msgstr ""
 
 #. translators: 1: processed, 2: total
 #: build/free/index.js:7
+#, js-format
 msgid "Scanned %1$d of %2$d products…"
 msgstr ""
 
 #. translators: %d: count
 #: build/free/index.js:7
+#, js-format
 msgid "%d products scanned."
 msgstr ""
 
@@ -1918,6 +1975,7 @@ msgstr ""
 
 #. translators: %s: product
 #: build/free/index.js:7
+#, js-format
 msgid "Select %s"
 msgstr ""
 
@@ -2012,6 +2070,7 @@ msgstr ""
 
 #. translators: %s: agent name.
 #: build/pro/index.js:3
+#, js-format
 msgid "%s (in-site AI features only)"
 msgstr ""
 
@@ -2029,16 +2088,19 @@ msgstr ""
 
 #. translators: 1: calls checked, 2: calls the rule decides, 3: calls with a different outcome
 #: build/pro/index.js:4
+#, js-format
 msgid "Checked %1$d agent calls. This rule would decide %2$d of them, and %3$d would get a different outcome than they did."
 msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:5
+#, js-format
 msgid "%d more calls match this rule, but a rule with a lower priority number decides them first."
 msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:6
+#, js-format
 msgid "%d of the matched calls have no stored input (sensitive or very large), so conditions on their amounts or fields were counted as matching."
 msgstr ""
 
@@ -2180,6 +2242,7 @@ msgstr ""
 
 #. translators: %d: id
 #: build/pro/index.js:6
+#, js-format
 msgid "Approval request #%d"
 msgstr ""
 
@@ -2253,6 +2316,7 @@ msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:6
+#, js-format
 msgid "Restored %d object(s)."
 msgstr ""
 
@@ -2294,6 +2358,7 @@ msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:6
+#, js-format
 msgid "%d object(s) affected."
 msgstr ""
 
@@ -2307,46 +2372,55 @@ msgstr ""
 
 #. translators: %d: audit entry id
 #: build/pro/index.js:7
+#, js-format
 msgid "Entry #%d was changed after it was sealed."
 msgstr ""
 
 #. translators: %d: audit entry id
 #: build/pro/index.js:8
+#, js-format
 msgid "Entry #%d was deleted."
 msgstr ""
 
 #. translators: %d: audit entry id
 #: build/pro/index.js:9
+#, js-format
 msgid "Sealed entries just before #%d were removed."
 msgstr ""
 
 #. translators: %d: audit entry id
 #: build/pro/index.js:10
+#, js-format
 msgid "The oldest entries, before #%d, were removed outside the normal retention cleanup."
 msgstr ""
 
 #. translators: %d: audit entry id
 #: build/pro/index.js:11
+#, js-format
 msgid "The newest sealed entries were removed. The last remaining entry is #%d."
 msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:12
+#, js-format
 msgid "%d entries were added between sealed entries."
 msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:13
+#, js-format
 msgid "No tampering found. %d sealed entries checked."
 msgstr ""
 
 #. translators: 1: problems, 2: entries checked
 #: build/pro/index.js:14
+#, js-format
 msgid "Found %1$d problem(s) in %2$d sealed entries."
 msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:15
+#, js-format
 msgid "%d entries from the last minute are not sealed yet. Sealing runs every 5 minutes."
 msgstr ""
 
@@ -2380,6 +2454,7 @@ msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:15
+#, js-format
 msgid "Applied %d change(s). Each product was snapshotted first — roll back from the Audit Log."
 msgstr ""
 
@@ -2393,6 +2468,7 @@ msgstr ""
 
 #. translators: %d: count
 #: build/pro/index.js:15
+#, js-format
 msgid "Suggest improvements for %d selected product(s)"
 msgstr ""
 
@@ -2406,6 +2482,7 @@ msgstr ""
 
 #. translators: %d: number of products
 #: build/pro/index.js:16
+#, js-format
 msgid "Asking your AI provider about %d product(s)… suggestions appear below as they arrive."
 msgstr ""
 
@@ -2447,6 +2524,7 @@ msgstr ""
 
 #. translators: 1: date, 2: items, 3: skipped
 #: build/pro/index.js:16
+#, js-format
 msgid "Last generated %1$s: %2$d items, %3$d skipped for missing required data."
 msgstr ""
 

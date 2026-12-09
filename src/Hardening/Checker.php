@@ -206,11 +206,13 @@ final class Checker {
 	private static function mcp_adapter(): array {
 		$label  = __( 'MCP Adapter', 'raqvio-agent-guardrails' );
 		$active = class_exists( '\WP\MCP\Core\McpAdapter' );
-		$woo    = class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' )
-			&& \Automattic\WooCommerce\Utilities\FeaturesUtil::feature_is_enabled( 'mcp_integration' );
+		$woo    = \Raqvio\AgentGuardrails\Abilities\WooCommerce\McpAbilities::endpoint_enabled();
 
 		if ( ! $active && ! $woo ) {
-			return self::row( 'mcp', $label, 'info', __( 'No MCP server is active. Agents can still use the REST Abilities endpoint with application passwords.', 'raqvio-agent-guardrails' ) );
+			$message = \Raqvio\AgentGuardrails\Abilities\WooCommerce\McpAbilities::endpoint_removed()
+				? __( 'No MCP server is active. Since WooCommerce 11.3, MCP clients reach WooCommerce through the MCP Adapter plugin. Agents can still use the REST Abilities endpoint with application passwords.', 'raqvio-agent-guardrails' )
+				: __( 'No MCP server is active. Agents can still use the REST Abilities endpoint with application passwords.', 'raqvio-agent-guardrails' );
+			return self::row( 'mcp', $label, 'info', $message );
 		}
 		$message = $woo
 			? __( 'WooCommerce MCP is enabled (/wp-json/woocommerce/mcp). It authenticates with WooCommerce REST API keys; bind those keys’ users as agents.', 'raqvio-agent-guardrails' )

@@ -7,6 +7,9 @@
  * serving an MCP request. Raqvio Agent Guardrails governs them when they run, but they are never registered on
  * admin screens, so this class describes them for the inventory, the permission matrix and rules.
  *
+ * WooCommerce 11.3 removed this endpoint and its REST-derived abilities. On 11.3 and later the endpoint
+ * counts as disabled, and MCP clients reach WooCommerce's own abilities through the MCP Adapter plugin.
+ *
  * @package RaqvioAgentGuardrails
  */
 
@@ -237,13 +240,26 @@ final class McpAbilities {
 	}
 
 	/**
+	 * WooCommerce version that removed its MCP endpoint.
+	 */
+	public const REMOVED_IN = '11.3.0';
+
+	/**
 	 * Whether WooCommerce's MCP endpoint is enabled on this site.
 	 */
 	public static function endpoint_enabled(): bool {
-		if ( ! class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		// Checked first: on WooCommerce 11.3 and later the feature check is deprecated and logs a notice.
+		if ( self::endpoint_removed() || ! class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
 			return false;
 		}
 		return (bool) \Automattic\WooCommerce\Utilities\FeaturesUtil::feature_is_enabled( 'mcp_integration' );
+	}
+
+	/**
+	 * Whether the active WooCommerce version no longer has the MCP endpoint (WooCommerce 11.3 and later).
+	 */
+	public static function endpoint_removed(): bool {
+		return defined( 'WC_VERSION' ) && version_compare( (string) WC_VERSION, self::REMOVED_IN, '>=' );
 	}
 
 	/**

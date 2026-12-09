@@ -28,8 +28,8 @@ return array(
 		'woocommerce/product-update'      => 'write',
 		'woocommerce/product-delete'      => 'destructive',
 
-		// WooCommerce MCP endpoint (/wp-json/woocommerce/mcp): REST-derived abilities that WooCommerce
-		// registers only during MCP requests. `orders-update` can set `refunded` / `cancelled`, like
+		// WooCommerce MCP endpoint (/wp-json/woocommerce/mcp, removed in WooCommerce 11.3): REST-derived
+		// abilities that WooCommerce registers only during MCP requests. `orders-update` can set `refunded` / `cancelled`, like
 		// `order-update-status`, so it is financial.
 		'woocommerce/products-list'       => 'read',
 		'woocommerce/products-get'        => 'read',

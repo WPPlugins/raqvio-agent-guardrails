@@ -26,6 +26,11 @@ final class Governor {
 	public const EXEMPT = array( 'raqvio-ag/get-approval-status', 'raqvio-ag/get-my-permissions', 'raqvio-ag/get-readiness-summary' );
 
 	/**
+	 * The MCP Adapter's wrapper ability: it runs the ability named in its `ability_name` input.
+	 */
+	public const MCP_EXECUTE = 'mcp-adapter/execute-ability';
+
+	/**
 	 * Singleton.
 	 *
 	 * @var Governor|null
@@ -67,6 +72,27 @@ final class Governor {
 	}
 
 	/**
+	 * Whether a call is exempt: an exempt ability, or the MCP Adapter's wrapper running one.
+	 *
+	 * Without the wrapper case, the kill switch and a paused agent would block the wrapper before the
+	 * exempt ability inside it could run, so agents on the MCP Adapter could not check their permissions
+	 * or poll approvals. The wrapper runs only the ability it names, and that ability is exempt anyway.
+	 *
+	 * @param string $name  Ability name.
+	 * @param mixed  $input Raw input.
+	 */
+	public static function is_exempt_call( string $name, $input ): bool {
+		if ( self::is_exempt( $name ) ) {
+			return true;
+		}
+		return self::MCP_EXECUTE === $name
+			&& is_array( $input )
+			&& isset( $input['ability_name'] )
+			&& is_string( $input['ability_name'] )
+			&& self::is_exempt( $input['ability_name'] );
+	}
+
+	/**
 	 * Enforcement decision (7.1 `wp_pre_execute_ability`).
 	 *
 	 * @param string      $name    Ability name.
@@ -75,7 +101,7 @@ final class Governor {
 	 * @return \WP_Error|null Null to continue execution.
 	 */
 	public function pre_execute( string $name, $input, \WP_Ability $ability ): ?\WP_Error {
-		if ( self::is_exempt( $name ) ) {
+		if ( self::is_exempt_call( $name, $input ) ) {
 			return null;
 		}
 
@@ -137,7 +163,7 @@ final class Governor {
 	 * @param \WP_Ability $ability Ability.
 	 */
 	public function observe_start( string $name, $input, \WP_Ability $ability ): void {
-		if ( self::is_exempt( $name ) ) {
+		if ( self::is_exempt_call( $name, $input ) ) {
 			return;
 		}
 		try {
@@ -217,7 +243,7 @@ final class Governor {
 	 * @param \WP_Ability $ability Ability.
 	 */
 	public function core_denied( string $name, $input, \WP_Ability $ability ): void {
-		if ( self::is_exempt( $name ) ) {
+		if ( self::is_exempt_call( $name, $input ) ) {
 			return;
 		}
 		try {

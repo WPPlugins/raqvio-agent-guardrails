@@ -2,9 +2,9 @@
 Contributors: raqvio
 Tags: ai, woocommerce, mcp, security, audit log
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ Raqvio Agent Guardrails adds that missing layer. It sits in front of every abili
 * **A catalog readiness score.** With WooCommerce, scan your catalog and get a 0–100 score per product and for the store, based on what AI shopping agents need: descriptions, images and alt text, SKU, GTIN/MPN/brand, attributes, variations, price and stock, and title quality. A separate check tells you whether your product pages carry Product JSON-LD.
 * **Help for well-behaved agents.** The `raqvio-ag/get-my-permissions` ability lets an agent ask what it is allowed to do before it tries.
 * **A refund ability that stays under your control.** `raqvio-ag/order-create-refund` (WooCommerce 10.9 or newer) lets an agent refund an order by amount or per line item, with optional restock. It is classified as Financial, so no agent can use it until you allow it, and money only goes back through the payment gateway if the agent explicitly asks and the gateway supports automatic refunds.
-* **Works with WooCommerce's MCP endpoint.** Agents that connect with WooCommerce REST API keys are identified by the key's user, and WooCommerce's MCP tools show up in the permission matrix like any other ability.
+* **Works with the MCP Adapter.** Agents that connect through the MCP Adapter plugin are governed like any other agent. On WooCommerce 11.2 and earlier, it also works with WooCommerce's own MCP endpoint, which WooCommerce 11.3 removed.
 
 When an agent is blocked it gets a clear error (`raqvio_ag_denied`, or `raqvio_ag_blocked` while the kill switch is on) with a reason that starts with "Blocked by Raqvio Agent Guardrails:", so both the agent and you know why.
 
@@ -48,7 +48,7 @@ WooCommerce is optional. Governance works for any ability; the catalog readiness
 5. In **Raqvio Agent Guardrails → Agents**, click **Add agent**, bind it to that application password, then open **Permissions** and allow what the agent should be able to do.
 6. Connect your AI client with the user name and application password, through the WordPress Abilities REST API (`/wp-json/wp-abilities/v1/`) or an MCP server. Your agent's calls appear in **Raqvio Agent Guardrails → Audit Log**.
 
-Using WooCommerce's MCP endpoint instead? Bind the agent to the WordPress user who owns the WooCommerce API key. Step-by-step guides, including a tested Claude Desktop setup, are at [guardrails.raqvio.com/docs](https://guardrails.raqvio.com/docs/).
+Still on WooCommerce 11.2 or earlier and using WooCommerce's MCP endpoint? Bind the agent to the WordPress user who owns the WooCommerce API key. WooCommerce 11.3 removed that endpoint, so use the MCP Adapter plugin on newer versions. Step-by-step guides, including a tested Claude Desktop setup, are at [guardrails.raqvio.com/docs](https://guardrails.raqvio.com/docs/).
 
 == Frequently Asked Questions ==
 
@@ -100,15 +100,6 @@ Everything Raqvio Agent Guardrails stores stays in your own database:
 * **Agents:** name, description, status, and the ID of the bound application password or user. The application password itself is never read or stored.
 * **Catalog readiness:** a score and a list of issues per product.
 
-== Source code and libraries ==
-
-The compiled admin app in `build/` is generated from the readable JavaScript and SCSS sources included in this plugin under `assets/src/`. The build configuration (`package.json` and `webpack.config.js`) is included too. To rebuild it, run `npm install` and then `npm run build` in the plugin folder (Node.js 20 or newer). The build uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts).
-
-Bundled third-party libraries:
-
-* [Action Scheduler](https://github.com/woocommerce/action-scheduler) 4.2.0 by WooCommerce (GPLv3), in `vendor/woocommerce/action-scheduler/`. It runs background jobs when WooCommerce is not active. If another plugin loads a newer copy, Action Scheduler uses that one.
-* [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) 2.13.4 (GPLv3), in `freemius/`. Its compiled pricing page script, `freemius/assets/js/pricing/freemius-pricing.js`, is built from [github.com/Freemius/pricing-page](https://github.com/Freemius/pricing-page). When several plugins bundle the SDK, it loads only the newest copy.
-
 == Screenshots ==
 
 1. The dashboard: kill switch, the last 24 hours of agent activity, abilities by risk, agents, hardening and catalog readiness.
@@ -119,6 +110,11 @@ Bundled third-party libraries:
 6. Settings, with the credential and exposure hardening checklist.
 
 == Changelog ==
+
+= 1.0.2 =
+* Tested with WordPress 7.2 and WooCommerce 11.3.
+* WooCommerce 11.3 removed its MCP endpoint. Raqvio Agent Guardrails now treats that endpoint as off on WooCommerce 11.3 and later, and no longer calls WooCommerce's deprecated MCP feature check there.
+* Fix: while the kill switch is on or an agent is paused, agents on the MCP Adapter can still check their permissions and the status of their approvals, as they already could over the REST API.
 
 = 1.0.1 =
 * Improvements and minor bug fix.
